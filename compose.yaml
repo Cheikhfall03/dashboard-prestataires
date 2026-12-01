@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.0.40
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-dev}
+    command: ["--skip-log-bin", "--innodb-flush-log-at-trx-commit=2", "--innodb-buffer-pool-size=1G"]
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql:/var/lib/mysql
+      - ${TANELDB_DUMP:-./data/raw/taneldb6_fake_20260515.sql.gz}:/docker-entrypoint-initdb.d/taneldb6.sql.gz:ro
+
+volumes:
+  mysql:

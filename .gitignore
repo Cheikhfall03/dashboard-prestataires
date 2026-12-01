@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Données réelles : jamais dans git
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# IDE
+.idea/
+
+# Claude Code (personnel)
+CLAUDE.local.md
+.claude/settings.local.json
